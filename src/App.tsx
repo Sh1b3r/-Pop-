@@ -9,6 +9,8 @@ import { ProductCard } from './components/ProductCard';
 import { DragScrollContainer } from './components/DragScrollContainer';
 import { CatalogView } from './components/CatalogView';
 import { CartView } from './components/CartView';
+import { SearchView } from './components/SearchView';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { AuthModal } from './components/auth/AuthModal';
 import { CheckoutModal } from './components/checkout/CheckoutModal';
 import { AdminDashboard } from './components/admin/AdminDashboard';
@@ -73,10 +75,9 @@ export function App() {
   const { isCheckoutOpen, setIsCheckoutOpen } = useCart();
   const { isDark } = useTheme();
 
-  const [currentView, setCurrentView] = useState('home'); // 'home' | 'catalog' | 'cart' | 'admin'
+  const [currentView, setCurrentView] = useState('home'); // 'home' | 'search' | 'catalog' | 'cart' | 'auth' | 'admin'
   const [catalogCategory, setCatalogCategory] = useState<'all' | 'marvel' | 'disney'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const [isHeroPaused, setIsHeroPaused] = useState(false);
 
@@ -208,12 +209,28 @@ export function App() {
           setCurrentView={setCurrentView}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
-          onOpenAuth={() => setIsAuthOpen(true)}
+          onOpenAuth={() => {
+            setCurrentView('auth');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
         />
 
         {/* 2. View Controller */}
         {currentView === 'admin' ? (
           <AdminDashboard onBackToStore={() => setCurrentView('home')} />
+        ) : currentView === 'auth' ? (
+          <AuthModal
+            isOpen={true}
+            onClose={() => setCurrentView('home')}
+          />
+        ) : currentView === 'search' ? (
+          <SearchView
+            products={products}
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            onBack={() => setCurrentView('home')}
+            onSelectCategory={(cat) => openCatalogWithCategory(cat)}
+          />
         ) : currentView === 'catalog' ? (
           <CatalogView
             products={products}
@@ -383,7 +400,8 @@ export function App() {
         )}
       </div>
 
-      {/* Unified Glass Footer */}
+      {/* Unified Glass Footer (hidden on dedicated Auth tab) */}
+      {currentView !== 'auth' && (
       <footer className="site-footer py-10 px-6">
         <div className="max-w-[1312px] mx-auto">
           {/* 4 Calm Trust Tiles */}
@@ -489,8 +507,10 @@ export function App() {
           </div>
         </div>
       </footer>
+      )}
 
       {/* Harmonious Frosted Glass Telegram Widget */}
+      {currentView !== 'auth' && (
       <a
         href="https://t.me/popshop_orders_ua_bot"
         target="_blank"
@@ -503,11 +523,17 @@ export function App() {
         </span>
         <span className="hidden sm:inline">Замовити в Telegram</span>
       </a>
+      )}
 
-      {/* Auth Modal */}
-      <AuthModal
-        isOpen={isAuthOpen}
-        onClose={() => setIsAuthOpen(false)}
+      {/* Mobile Social-Style Bottom Navigation Bar (<= 960px) */}
+      <MobileBottomNav
+        currentView={currentView}
+        setCurrentView={setCurrentView}
+        onOpenAuth={() => {
+          setCurrentView('auth');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        isAuthOpen={currentView === 'auth'}
       />
 
       {/* Checkout Modal */}

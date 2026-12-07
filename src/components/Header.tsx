@@ -131,43 +131,40 @@ export const Header: React.FC<HeaderProps> = ({
 
           <RegionCurrencySelector />
 
-          {user ? (
-            <div className="flex items-center gap-2 pl-2 border-l border-[var(--divider-color)]">
-              <div className="text-right hidden sm:block">
-                <span className="text-xs font-bold block leading-tight text-[var(--text-primary)]">
-                  {user.name}
-                </span>
-                <span className="text-[10px] text-[#FF6B00] font-mono uppercase font-bold">
-                  {user.role}
-                </span>
+          <div className="header-auth-desktop">
+            {user ? (
+              <div className="flex items-center gap-2 pl-2 border-l border-[var(--divider-color)]">
+                <div className="text-right hidden sm:block">
+                  <span className="text-xs font-bold block leading-tight text-[var(--text-primary)]">
+                    {user.name}
+                  </span>
+                  <span className="text-[10px] text-[#FF6B00] font-mono uppercase font-bold">
+                    {user.role}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="glass-icon-btn hover:text-red-500"
+                  title="Вийти"
+                  aria-label="Вийти"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
               </div>
+            ) : (
               <button
                 type="button"
-                onClick={logout}
-                className="glass-icon-btn hover:text-red-500"
-                title="Вийти"
-                aria-label="Вийти"
+                onClick={onOpenAuth}
+                className="price-button text-xs py-2 px-3.5"
               >
-                <LogOut className="w-4 h-4" />
+                <User className="w-3.5 h-3.5" />
+                <span>Увійти</span>
               </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={onOpenAuth}
-              className="price-button text-xs py-2 px-3.5"
-            >
-              <User className="w-3.5 h-3.5" />
-              <span>Увійти</span>
-            </button>
-          )}
+            )}
+          </div>
         </div>
       </header>
-
-      {/* Mobile Navigation Strip */}
-      <nav className="mobile-nav-strip" aria-label="Мобільна навігація">
-        {navItems}
-      </nav>
     </div>
   );
 };
