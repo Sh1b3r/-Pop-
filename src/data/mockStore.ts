@@ -8,7 +8,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     popNumber: "1422",
     franchise: "Marvel",
     category: "marvel",
-    image: "/501374361.webp",
+    image: "/products/marvel-spiderman-1422.png",
     description: "Фігурка Людини-павука в класичному стилі. Висота: 10 см. Матеріал: Вініл.",
     basePriceUSD: 20,
     regionalPricing: {
@@ -20,31 +20,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     inStock: true
   },
   {
-    id: "marvel-miles-765",
-    title: "Miles Morales",
-    subtitle: "Spider-Man | Funko POP! 765",
-    popNumber: "765",
-    franchise: "Marvel",
-    category: "marvel",
-    image: "/501374361-removebg-preview.png",
-    description: "Фігурка Майлза Моралеса у костюмі з білим логотипом. Висота: 10 см. Матеріал: Вініл.",
-    basePriceUSD: 22,
-    regionalPricing: {
-      UA: { currency: "UAH", price: 899 },
-      EU: { currency: "EUR", price: 21 },
-      US: { currency: "USD", price: 22 }
-    },
-    tags: ["Marvel", "Spider-Verse"],
-    inStock: true
-  },
-  {
     id: "marvel-ironman-1421",
     title: "Ironman",
     subtitle: "Tony Stark | Funko POP! 1421",
     popNumber: "1421",
     franchise: "Marvel",
     category: "marvel",
-    image: "/824996.webp",
+    image: "/products/marvel-ironman-1421.png",
     description: "Фігурка Залізної людини в класичному стилі. Висота: 10 см. Матеріал: Вініл.",
     basePriceUSD: 24,
     regionalPricing: {
@@ -62,7 +44,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     popNumber: "1418",
     franchise: "Marvel",
     category: "marvel",
-    image: "/588077361.webp",
+    image: "/products/marvel-blackpanther-1418.png",
     description: "Фігурка Чорної Пантери у класичному стилі. Висота: 10 см. Матеріал: Вініл.",
     basePriceUSD: 20,
     regionalPricing: {
@@ -80,7 +62,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     popNumber: "1419",
     franchise: "Marvel",
     category: "marvel",
-    image: "/515073030.webp",
+    image: "/products/marvel-cap-1419.png",
     description: "Фігурка Капітана Америки зі щитом у класичному стилі. Висота: 10 см. Матеріал: Вініл.",
     basePriceUSD: 20,
     regionalPricing: {
@@ -98,7 +80,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     popNumber: "1420",
     franchise: "Marvel",
     category: "marvel",
-    image: "/501372890.webp",
+    image: "/products/marvel-hulk-1420.png",
     description: "Фігурка неймовірного Халка у класичному стилі. Висота: 10 см. Матеріал: Вініл.",
     basePriceUSD: 22,
     regionalPricing: {
@@ -116,7 +98,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     popNumber: "671",
     franchise: "Marvel",
     category: "marvel",
-    image: "/618lkYll7KL._AC_UF894,1000_QL80_.jpg",
+    image: "/products/marvel-carnage-671.png",
     description: "Ексклюзивна фігурка Карнажа з випущеними симбіотичними щупальцями. Висота: 10 см. Матеріал: Вініл.",
     basePriceUSD: 26,
     regionalPricing: {
@@ -134,7 +116,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     popNumber: "1538",
     franchise: "Disney",
     category: "disney",
-    image: "/Stitch1538_2-800x800.jpg",
+    image: "/products/disney-stitch-1538.png",
     description: "Фігурка ексклюзивного чотирирукого Стітча у класичному стилі. Висота: 10 см. Матеріал: Вініл.",
     basePriceUSD: 20,
     regionalPricing: {
@@ -152,7 +134,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     popNumber: "1567",
     franchise: "Disney",
     category: "disney",
-    image: "/6763893618_w400_h400_figurka-fanko-pop.webp",
+    image: "/products/disney-luau-stitch-1567.png",
     description: "Фігурка Луау Стітча з традиційним вінком у гавайському стилі. Висота: 10 см. Матеріал: Вініл.",
     basePriceUSD: 21,
     regionalPricing: {
@@ -170,7 +152,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     popNumber: "1414",
     franchise: "Disney",
     category: "disney",
-    image: "/Summer_Stitch_1414_Blacklight_Funko_Pop_-_Lilo_Stitch_-_Hot_Topic_Exclusive.webp",
+    image: "/products/disney-summer-stitch-1414.png",
     description: "Фігурка Літнього Стітча в неоновому стилі Blacklight. Висота: 10 см. Матеріал: Вініл.",
     basePriceUSD: 28,
     regionalPricing: {
@@ -188,7 +170,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     popNumber: "1462",
     franchise: "Disney",
     category: "disney",
-    image: "/pop-figure-disney-stitch-as-pongo.jpg",
+    image: "/products/disney-stitch-pongo.png",
     description: "Колекційний Стітч у милому образі далматинця Понго з 101 Далматинця. Висота: 10 см.",
     basePriceUSD: 24,
     regionalPricing: {
@@ -206,7 +188,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     popNumber: "1044",
     franchise: "Disney",
     category: "disney",
-    image: "/61J4X7JfPvL.jpg",
+    image: "/products/disney-ukulele-stitch-1044.png",
     description: "Фігурка Стітча, що грає на укулеле. Висота: 10 см. Матеріал: Вініл.",
     basePriceUSD: 25,
     regionalPricing: {

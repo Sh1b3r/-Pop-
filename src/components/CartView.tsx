@@ -15,20 +15,22 @@ export const CartView: React.FC<CartViewProps> = ({ onGoToCatalog, onOpenCheckou
   return (
     <main className="main-content max-w-4xl mx-auto py-8">
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-black/10 dark:border-white/10 mb-6">
+      <div className="glass-panel p-5 flex items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
           <button
+            type="button"
             onClick={onGoToCatalog}
-            className="p-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 transition-colors"
+            className="glass-icon-btn"
             title="Назад до каталогу"
+            aria-label="Назад до каталогу"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-4 h-4" />
           </button>
           <div>
-            <h1 className="text-3xl font-black uppercase tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)]">
               Ваш Кошик
             </h1>
-            <span className="text-xs opacity-60">
+            <span className="text-xs text-[var(--text-secondary)]">
               {items.length} {items.length === 1 ? 'товар' : 'товарів'}
             </span>
           </div>
@@ -36,8 +38,9 @@ export const CartView: React.FC<CartViewProps> = ({ onGoToCatalog, onOpenCheckou
 
         {items.length > 0 && (
           <button
+            type="button"
             onClick={clearCart}
-            className="text-xs font-bold text-red-500 hover:text-red-400 transition-colors flex items-center gap-1.5 py-1.5 px-3 rounded-lg hover:bg-red-500/10"
+            className="text-xs font-bold text-red-500 hover:text-red-400 transition-colors flex items-center gap-1.5 py-1.5 px-3 rounded-xl hover:bg-red-500/10"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>Очистити кошик</span>
@@ -46,7 +49,7 @@ export const CartView: React.FC<CartViewProps> = ({ onGoToCatalog, onOpenCheckou
       </div>
 
       {items.length === 0 ? (
-        <div className="product-card p-12 text-center rounded-2xl max-w-md mx-auto my-12 w-auto">
+        <div className="glass-panel p-12 text-center max-w-md mx-auto my-12">
           <ShoppingBag className="w-16 h-16 text-[#FF6B00] mx-auto mb-4 opacity-70" />
           <h3 className="text-xl font-bold mb-2">Ваш кошик зараз порожній</h3>
           <p className="text-xs opacity-70 mb-6">
@@ -67,7 +70,7 @@ export const CartView: React.FC<CartViewProps> = ({ onGoToCatalog, onOpenCheckou
               return (
                 <div
                   key={product.id}
-                  className="product-card p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 w-auto"
+                  className="glass-panel p-4 flex flex-col sm:flex-row items-center justify-between gap-4"
                 >
                   <div className="flex items-center gap-4 w-full sm:w-auto">
                     <div className="w-20 h-20 rounded-xl bg-black/5 dark:bg-black/30 border border-black/10 dark:border-white/10 p-2 flex items-center justify-center flex-shrink-0">
@@ -130,7 +133,7 @@ export const CartView: React.FC<CartViewProps> = ({ onGoToCatalog, onOpenCheckou
           </div>
 
           {/* Checkout Bar */}
-          <div className="product-card p-6 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-6 w-auto mt-6">
+          <div className="glass-panel p-6 flex flex-col sm:flex-row justify-between items-center gap-6 mt-6">
             <div>
               <span className="text-xs uppercase tracking-wider opacity-70 block font-bold mb-1">
                 Загальна сума до сплати:

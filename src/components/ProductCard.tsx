@@ -4,7 +4,6 @@ import { useCart } from '../context/CartContext';
 import { usePricing } from '../context/PricingContext';
 import { sounds } from '../three/audioEffects';
 import { ShoppingBag, Check } from 'lucide-react';
-import { getAssetUrl } from '../config/media';
 
 interface ProductCardProps {
   product: Product;
@@ -26,26 +25,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   };
 
   return (
-    <div className="product-card glass-card">
-      {/* 1. Header with Title & Franchise */}
-      <div className="card-header" id="cardheader">
-        <div className="title-and-franchise">
-          <h3 className="product-title" title={product.title}>
-            {product.title}
-          </h3>
-          <div className="product-franchise">
-            {product.category === 'marvel' && (
-              <img src={getAssetUrl('/Marvel_Logo.svg.png')} alt="Marvel logo" draggable={false} />
-            )}
-            {product.category === 'disney' && (
-              <img src={getAssetUrl('/Disney_Stitch_logo.png')} alt="Disney Stitch logo" draggable={false} />
-            )}
-          </div>
-        </div>
-        <h4>{product.subtitle}</h4>
+    <article className="product-card glass-card">
+      {/* 1. Top Meta: Serial Badge */}
+      <div className="card-top-meta">
+        <span className="card-serial" title={product.subtitle}>
+          {product.subtitle}
+        </span>
       </div>
 
-      {/* 2. Figure Image Container */}
+      {/* 2. Figure Stage */}
       <div className="card-image-container">
         <img
           src={product.image}
@@ -56,43 +44,42 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         />
       </div>
 
-      {/* 3. Description Caption */}
-      <div className="card-caption">
+      {/* 3. Title & Short Description */}
+      <div className="card-body">
+        <h3 className="product-title" title={product.title}>
+          {product.title}
+        </h3>
         <p className="product-description">{product.description}</p>
       </div>
 
-      {/* 4. Action Buttons (Price CTA & Cart) */}
-      <div className="card-actions">
-        <div className="price-and-cart">
-          <button
-            type="button"
-            onClick={handleBuy}
-            className="price-button"
-            title="Купити"
-          >
-            {isAdded ? (
-              <span className="flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-white" />
-                <span>Додано!</span>
-              </span>
-            ) : (
-              <span className="price-text tabular-numbers">
-                Купити | {formatPrice(price, currency)}
-              </span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleBuy}
-            className="cart-button"
-            aria-label="Додати в кошик"
-            title="Додати в кошик"
-          >
-            <ShoppingBag className="w-5 h-5" />
-          </button>
+      {/* 4. Integrated Price & Single Tactile Action */}
+      <div className="card-footer-row">
+        <div className="card-price-block">
+          <span className="card-price-label">Ціна</span>
+          <span className="card-price-value tabular-numbers">
+            {formatPrice(price, currency)}
+          </span>
         </div>
+
+        <button
+          type="button"
+          onClick={handleBuy}
+          className="price-button"
+          title="Додати в кошик"
+        >
+          {isAdded ? (
+            <>
+              <Check className="w-4 h-4" />
+              <span>Додано</span>
+            </>
+          ) : (
+            <>
+              <ShoppingBag className="w-4 h-4" />
+              <span>У кошик</span>
+            </>
+          )}
+        </button>
       </div>
-    </div>
+    </article>
   );
 };

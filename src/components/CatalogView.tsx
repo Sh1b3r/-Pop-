@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Product } from '../types';
 import { ProductCard } from './ProductCard';
 import { Layers } from 'lucide-react';
@@ -6,13 +6,19 @@ import { Layers } from 'lucide-react';
 interface CatalogViewProps {
   products: Product[];
   searchQuery?: string;
+  initialCategory?: 'all' | 'marvel' | 'disney';
 }
 
 export const CatalogView: React.FC<CatalogViewProps> = ({
   products,
-  searchQuery = ''
+  searchQuery = '',
+  initialCategory = 'all'
 }) => {
-  const [activeCategory, setActiveCategory] = useState<'all' | 'marvel' | 'disney'>('all');
+  const [activeCategory, setActiveCategory] = useState<'all' | 'marvel' | 'disney'>(initialCategory);
+
+  useEffect(() => {
+    setActiveCategory(initialCategory);
+  }, [initialCategory]);
 
   const filteredProducts = products.filter((p) => {
     const matchesCat = activeCategory === 'all' || p.category === activeCategory;
@@ -30,17 +36,17 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   return (
     <main className="main-content">
       {/* Header bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-black/10 dark:border-white/10 mb-6">
+      <div className="glass-panel p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-3xl font-black uppercase tracking-tight">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)]">
               Каталог фігурок
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#FF6B00]/20 text-[#FF6B00] border border-[#FF6B00]/40 font-bold">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#FF6B00]/15 text-[#FF6B00] border border-[#FF6B00]/35 font-bold">
               {filteredProducts.length} позицій
             </span>
           </div>
-          <p className="text-xs opacity-70 mt-1">
+          <p className="text-xs text-[var(--text-secondary)] mt-1">
             Оригінальні ліцензійні вінілові фігурки Funko POP! у наявності
           </p>
         </div>
@@ -79,7 +85,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       </div>
 
       {filteredProducts.length === 0 && (
-        <div className="product-card p-12 text-center rounded-2xl max-w-md mx-auto my-12 w-auto">
+        <div className="glass-panel p-10 text-center max-w-md mx-auto my-12">
           <Layers className="w-12 h-12 text-[#FF6B00] mx-auto mb-3 opacity-70" />
           <h3 className="text-lg font-bold mb-1">Нічого не знайдено</h3>
           <p className="text-xs opacity-70">

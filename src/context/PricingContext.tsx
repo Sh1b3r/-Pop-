@@ -29,10 +29,18 @@ export const PricingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [products, setProducts] = useState<Product[]>(() => {
     try {
       const stored = localStorage.getItem('pop_products');
-      const loaded: Product[] = stored ? JSON.parse(stored) : INITIAL_PRODUCTS;
-      return loaded.map(p => ({ ...p, image: getAssetUrl(p.image) }));
+      const storedList: Product[] = stored ? JSON.parse(stored) : [];
+      const storedById = new Map(storedList.map((p) => [p.id, p]));
+      return INITIAL_PRODUCTS.map((base) => {
+        const cached = storedById.get(base.id);
+        return {
+          ...base,
+          regionalPricing: cached?.regionalPricing ?? base.regionalPricing,
+          image: getAssetUrl(base.image)
+        };
+      });
     } catch {
-      return INITIAL_PRODUCTS.map(p => ({ ...p, image: getAssetUrl(p.image) }));
+      return INITIAL_PRODUCTS.map((p) => ({ ...p, image: getAssetUrl(p.image) }));
     }
   });
 

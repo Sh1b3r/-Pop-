@@ -105,35 +105,33 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
   };
 
   return (
-    <div className="modal-overlay">
+    <div className="modal-overlay" onClick={onClose}>
       <div
-        className="glass-card w-full max-w-md p-6 sm:p-8 rounded-3xl relative animate-scaleUp"
-        style={{
-          background: 'rgba(16, 22, 34, 0.94)',
-          border: '1px solid rgba(255, 255, 255, 0.22)',
-          boxShadow: '0 25px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 107, 0, 0.15)'
-        }}
+        className="glass-modal w-full max-w-md p-6 sm:p-8 relative"
+        style={{ color: 'var(--text-primary)' }}
+        onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl text-white/50 hover:text-white hover:bg-white/10 transition-colors"
+          className="glass-icon-btn absolute top-5 right-5"
           aria-label="Закрити"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
         {/* Brand header */}
         <div className="text-center mb-6">
-          <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-black/40 border border-white/20 p-1.5 flex items-center justify-center">
-            <img src="/pop-logo.png" alt="POP!" className="w-full h-full object-contain filter drop-shadow" />
+          <div className="w-14 h-14 mx-auto mb-3 flex items-center justify-center">
+            <img src="/pop-logo.png" alt="POP!" className="w-full h-full object-contain" />
           </div>
-          <h2 className="text-2xl font-black text-white tracking-tight">
+          <h2 className="text-2xl font-black tracking-tight text-[var(--text-primary)]">
             {mode === 'signin' && 'Вхід до POP! Shop'}
             {mode === 'signup' && 'Реєстрація акаунту'}
             {mode === 'forgot' && 'Відновлення пароля'}
           </h2>
-          <p className="text-xs text-white/60 mt-1">
+          <p className="text-xs text-[var(--text-secondary)] mt-1">
             {mode === 'signin' && 'Увійдіть для збереження колекції та швидкого замовлення'}
             {mode === 'signup' && 'Створіть власний профіль та відкрийте ексклюзивні знижки'}
             {mode === 'forgot' && 'Введіть email для отримання інструкцій зі скидання'}
@@ -142,7 +140,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
 
         {/* Tab switch */}
         {mode !== 'forgot' && (
-          <div className="flex bg-black/30 p-1 rounded-xl mb-6 border border-white/10">
+          <div className="flex bg-[var(--pill-bg)] p-1 rounded-xl mb-6 border border-[var(--glass-border)]">
             <button
               type="button"
               onClick={() => {
@@ -151,8 +149,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
               }}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
                 mode === 'signin'
-                  ? 'bg-[#FF6B00] text-white shadow-md shadow-[#FF6B00]/40'
-                  : 'text-white/60 hover:text-white'
+                  ? 'bg-[#FF6B00] text-white shadow-sm'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               Вхід
@@ -165,8 +163,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
               }}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
                 mode === 'signup'
-                  ? 'bg-[#FF6B00] text-white shadow-md shadow-[#FF6B00]/40'
-                  : 'text-white/60 hover:text-white'
+                  ? 'bg-[#FF6B00] text-white shadow-sm'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               Реєстрація
@@ -186,7 +184,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
         {mode === 'signin' && (
           <form onSubmit={handleSignIn} className="space-y-4">
             <div>
-              <label className="text-xs font-bold text-white/80 block mb-1.5">
+              <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5">
                 Електронна пошта
               </label>
               <div className="relative">
@@ -197,7 +195,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
                   placeholder="admin@popshop.com"
                   className="glass-input w-full pl-9"
                 />
-                <Mail className="w-4 h-4 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               </div>
               {errors.email && (
                 <span className="text-[11px] text-red-400 mt-1 block font-medium">
@@ -208,7 +206,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
 
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="text-xs font-bold text-white/80">Пароль</label>
+                <label className="text-xs font-bold text-[var(--text-secondary)]">Пароль</label>
                 <button
                   type="button"
                   onClick={() => setMode('forgot')}
@@ -225,7 +223,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
                   placeholder="••••••••"
                   className="glass-input w-full pl-9"
                 />
-                <Lock className="w-4 h-4 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               </div>
               {errors.password && (
                 <span className="text-[11px] text-red-400 mt-1 block font-medium">
@@ -242,7 +240,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
                 onChange={(e) => setRememberMe(e.target.checked)}
                 className="rounded accent-[#FF6B00] w-4 h-4 cursor-pointer"
               />
-              <label htmlFor="remember" className="text-xs text-white/70 cursor-pointer">
+              <label htmlFor="remember" className="text-xs text-[var(--text-secondary)] cursor-pointer">
                 Запам'ятати мене
               </label>
             </div>
@@ -256,29 +254,29 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
             </button>
 
             {/* Quick Demo Accounts */}
-            <div className="pt-4 border-t border-white/10 mt-6">
-              <span className="text-[10px] uppercase font-bold text-white/40 block mb-2 text-center tracking-wider">
+            <div className="pt-4 border-t border-[var(--divider-color)] mt-6">
+              <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] block mb-2 text-center tracking-wider">
                 Швидкий тестовий вхід (Демо акаунти):
               </span>
               <div className="grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => handleDemoLogin('admin@popshop.com')}
-                  className="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-[#FF6B00]/20 hover:border-[#FF6B00]/50 border border-white/10 text-[11px] font-bold text-white transition-all text-center"
+                  className="px-2 py-1.5 rounded-lg bg-[var(--pill-bg)] hover:bg-[#FF6B00]/15 hover:border-[#FF6B00]/40 border border-[var(--glass-border)] text-[11px] font-bold text-[var(--text-primary)] transition-all text-center"
                 >
                   👑 Admin
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDemoLogin('manager@popshop.com')}
-                  className="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-[#FF6B00]/20 hover:border-[#FF6B00]/50 border border-white/10 text-[11px] font-bold text-white transition-all text-center"
+                  className="px-2 py-1.5 rounded-lg bg-[var(--pill-bg)] hover:bg-[#FF6B00]/15 hover:border-[#FF6B00]/40 border border-[var(--glass-border)] text-[11px] font-bold text-[var(--text-primary)] transition-all text-center"
                 >
                   🛡️ Manager
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDemoLogin('dmytro@gmail.com')}
-                  className="px-2 py-1.5 rounded-lg bg-white/5 hover:bg-[#FF6B00]/20 hover:border-[#FF6B00]/50 border border-white/10 text-[11px] font-bold text-white transition-all text-center"
+                  className="px-2 py-1.5 rounded-lg bg-[var(--pill-bg)] hover:bg-[#FF6B00]/15 hover:border-[#FF6B00]/40 border border-[var(--glass-border)] text-[11px] font-bold text-[var(--text-primary)] transition-all text-center"
                 >
                   👤 User
                 </button>
@@ -291,7 +289,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
         {mode === 'signup' && (
           <form onSubmit={handleSignUp} className="space-y-4">
             <div>
-              <label className="text-xs font-bold text-white/80 block mb-1.5">
+              <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5">
                 Повне ім'я
               </label>
               <div className="relative">
@@ -302,7 +300,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
                   placeholder="Олександр Петренко"
                   className="glass-input w-full pl-9"
                 />
-                <User className="w-4 h-4 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
+                <User className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               </div>
               {errors.name && (
                 <span className="text-[11px] text-red-400 mt-1 block font-medium">{errors.name}</span>
@@ -310,7 +308,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
             </div>
 
             <div>
-              <label className="text-xs font-bold text-white/80 block mb-1.5">
+              <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5">
                 Електронна пошта
               </label>
               <div className="relative">
@@ -321,7 +319,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
                   placeholder="alex@gmail.com"
                   className="glass-input w-full pl-9"
                 />
-                <Mail className="w-4 h-4 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               </div>
               {errors.email && (
                 <span className="text-[11px] text-red-400 mt-1 block font-medium">{errors.email}</span>
@@ -329,7 +327,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
             </div>
 
             <div>
-              <label className="text-xs font-bold text-white/80 block mb-1.5">Пароль</label>
+              <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5">Пароль</label>
               <div className="relative">
                 <input
                   type="password"
@@ -338,7 +336,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
                   placeholder="••••••••"
                   className="glass-input w-full pl-9"
                 />
-                <Lock className="w-4 h-4 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               </div>
               {/* Password strength meter */}
               {password && (
@@ -356,7 +354,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
                       }`}
                     />
                   </div>
-                  <span className="text-[10px] text-white/50 mt-1 block">
+                  <span className="text-[10px] text-[var(--text-muted)] mt-1 block">
                     {strength <= 25 && 'Слабкий пароль'}
                     {strength > 25 && strength <= 50 && 'Середній пароль'}
                     {strength > 50 && strength <= 75 && 'Хороший пароль'}
@@ -370,7 +368,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
             </div>
 
             <div>
-              <label className="text-xs font-bold text-white/80 block mb-1.5">
+              <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5">
                 Підтвердження пароля
               </label>
               <div className="relative">
@@ -381,7 +379,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
                   placeholder="••••••••"
                   className="glass-input w-full pl-9"
                 />
-                <Lock className="w-4 h-4 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
               </div>
               {errors.confirmPassword && (
                 <span className="text-[11px] text-red-400 mt-1 block font-medium">
@@ -407,7 +405,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
               <div className="p-4 rounded-2xl bg-green-500/20 border border-green-500/40 text-center space-y-2">
                 <CheckCircle2 className="w-10 h-10 text-green-400 mx-auto" />
                 <h4 className="font-bold text-white text-sm">Лист надіслано!</h4>
-                <p className="text-xs text-white/70">
+                <p className="text-xs text-[var(--text-secondary)]">
                   Ми надіслали інструкції з відновлення на адресу {email}. Перевірте поштову скриньку.
                 </p>
                 <button
@@ -431,7 +429,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
                 className="space-y-4"
               >
                 <div>
-                  <label className="text-xs font-bold text-white/80 block mb-1.5">
+                  <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1.5">
                     Введіть вашу пошту
                   </label>
                   <div className="relative">
@@ -443,7 +441,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
                       className="glass-input w-full pl-9"
                       required
                     />
-                    <Mail className="w-4 h-4 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Mail className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                   </div>
                   {errors.email && (
                     <span className="text-[11px] text-red-400 mt-1 block">{errors.email}</span>
@@ -457,7 +455,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
                 <button
                   type="button"
                   onClick={() => setMode('signin')}
-                  className="text-xs text-white/60 hover:text-white w-full text-center block"
+                  className="text-xs text-[var(--text-secondary)] hover:text-white w-full text-center block"
                 >
                   Згадали пароль? Увійти
                 </button>

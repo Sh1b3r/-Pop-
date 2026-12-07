@@ -184,22 +184,20 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
 
   return (
     <>
-      <div className="modal-overlay">
+      <div className="modal-overlay" onClick={onClose}>
         <div
-          className="glass-card w-full max-w-lg p-6 sm:p-8 rounded-3xl relative animate-scaleUp max-h-[92vh] overflow-y-auto"
-          style={{
-            background: 'rgba(16, 22, 34, 0.95)',
-            border: '1px solid rgba(255, 255, 255, 0.24)',
-            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(255, 107, 0, 0.2)'
-          }}
+          className="glass-modal w-full max-w-lg p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto"
+          style={{ color: 'var(--text-primary)' }}
+          onClick={(e) => e.stopPropagation()}
         >
           {/* Close Button */}
           <button
+            type="button"
             onClick={onClose}
-            className="absolute top-5 right-5 p-2 rounded-xl text-white/50 hover:text-white hover:bg-white/10 transition-colors"
+            className="glass-icon-btn absolute top-5 right-5"
             aria-label="Закрити"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
 
           {/* STATUS: SUCCESS WITH EMAIL NOTIFICATION */}
@@ -217,12 +215,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
               </div>
 
               {/* Email Sent Callout Banner */}
-              <div className="glass-card p-4 rounded-2xl bg-white/5 border border-white/10 text-left space-y-2">
+              <div className="glass-card p-4 rounded-2xl bg-[var(--pill-bg)] border border-[var(--glass-border)] text-left space-y-2">
                 <div className="flex items-center gap-2 text-green-400 font-bold text-xs">
                   <Mail className="w-4 h-4 text-[#FF6B00]" />
                   <span>Замовлення надіслано менеджеру в Telegram.</span>
                 </div>
-                <p className="text-xs text-white/70 leading-relaxed">
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                   Інформацію про замовлення сформовано для адреси:{' '}
                   <b className="text-white underline">{customerEmail}</b>.
                 </p>
@@ -262,14 +260,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
               {/* Modal Header */}
               <div className="mb-6">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="p-1.5 rounded-lg bg-[#FF6B00]/20 text-[#FF6B00] border border-[#FF6B00]/30">
+                  <span className="p-1.5 rounded-lg bg-[#FF6B00]/15 text-[#FF6B00] border border-[#FF6B00]/30">
                     <ShieldCheck className="w-4 h-4" />
                   </span>
-                  <h2 className="text-xl font-black text-white uppercase tracking-tight">
+                  <h2 className="text-xl font-black text-[var(--text-primary)] uppercase tracking-tight">
                     Оформлення замовлення
                   </h2>
                 </div>
-                <p className="text-xs text-white/60">
+                <p className="text-xs text-[var(--text-secondary)]">
                   Чек та підтвердження замовлення надійдуть на ваш Email
                 </p>
               </div>
@@ -281,8 +279,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
                   onClick={() => setMethod('card')}
                   className={`p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 text-xs font-bold border transition-all ${
                     method === 'card'
-                      ? 'bg-[#FF6B00]/20 border-[#FF6B00] text-white shadow-md shadow-[#FF6B00]/30'
-                      : 'bg-white/5 border-white/10 text-white/60 hover:text-white'
+                      ? 'bg-[#FF6B00]/15 border-[#FF6B00] text-[var(--text-primary)]'
+                      : 'bg-[var(--pill-bg)] border-[var(--glass-border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <CreditCard className="w-5 h-5 text-[#FF6B00]" />
@@ -294,8 +292,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
                   onClick={() => setMethod('apple_pay')}
                   className={`p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 text-xs font-bold border transition-all ${
                     method === 'apple_pay'
-                      ? 'bg-[#FF6B00]/20 border-[#FF6B00] text-white shadow-md shadow-[#FF6B00]/30'
-                      : 'bg-white/5 border-white/10 text-white/60 hover:text-white'
+                      ? 'bg-[#FF6B00]/15 border-[#FF6B00] text-[var(--text-primary)]'
+                      : 'bg-[var(--pill-bg)] border-[var(--glass-border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Smartphone className="w-5 h-5 text-[#FF6B00]" />
@@ -307,8 +305,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
                   onClick={() => setMethod('google_pay')}
                   className={`p-3 rounded-2xl flex flex-col items-center justify-center gap-1.5 text-xs font-bold border transition-all ${
                     method === 'google_pay'
-                      ? 'bg-[#FF6B00]/20 border-[#FF6B00] text-white shadow-md shadow-[#FF6B00]/30'
-                      : 'bg-white/5 border-white/10 text-white/60 hover:text-white'
+                      ? 'bg-[#FF6B00]/15 border-[#FF6B00] text-[var(--text-primary)]'
+                      : 'bg-[var(--pill-bg)] border-[var(--glass-border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Smartphone className="w-5 h-5 text-[#FF6B00]" />
@@ -327,14 +325,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
               {/* FORM */}
               <form onSubmit={handleProcessPayment} className="space-y-4">
                 {/* Contact Email & Name */}
-                <div className="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+                <div className="p-4 rounded-2xl bg-[var(--pill-bg)] border border-[var(--glass-border)] space-y-3">
                   <div className="flex items-center gap-2 text-xs font-bold text-[#FF6B00]">
                     <Mail className="w-4 h-4" />
                     <span>Куди надіслати чек та інформацію:</span>
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-bold text-white/80 block mb-1">
+                    <label className="text-[11px] font-bold text-[var(--text-secondary)] block mb-1">
                       Ваша електронна пошта (Email) *
                     </label>
                     <input
@@ -349,7 +347,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-bold text-white/80 block mb-1">
+                    <label className="text-[11px] font-bold text-[var(--text-secondary)] block mb-1">
                       Прізвище та ім'я одержувача *
                     </label>
                     <input
@@ -364,12 +362,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-bold text-white/80 block mb-1">Телефон *</label>
+                    <label className="text-[11px] font-bold text-[var(--text-secondary)] block mb-1">Телефон *</label>
                     <input type="tel" required value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} placeholder="+380..." className="glass-input w-full" disabled={status === 'processing'} />
                   </div>
 
                   <div>
-                    <label className="text-[11px] font-bold text-white/80 block mb-1">Місто та адреса / відділення Нової пошти *</label>
+                    <label className="text-[11px] font-bold text-[var(--text-secondary)] block mb-1">Місто та адреса / відділення Нової пошти *</label>
                     <textarea required value={customerAddress} onChange={(e) => setCustomerAddress(e.target.value)} placeholder="Місто, номер відділення або адреса" className="glass-input w-full min-h-20" disabled={status === 'processing'} />
                   </div>
                 </div>
@@ -378,7 +376,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
                 {method === 'card' && (
                   <>
                     <div>
-                      <label className="text-xs font-bold text-white/80 block mb-1">
+                      <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1">
                         Власник картки
                       </label>
                       <input
@@ -392,7 +390,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
                     </div>
 
                     <div>
-                      <label className="text-xs font-bold text-white/80 block mb-1">
+                      <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1">
                         Номер картки
                       </label>
                       <input
@@ -407,7 +405,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="text-xs font-bold text-white/80 block mb-1">
+                        <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1">
                           Термін (ММ/РР)
                         </label>
                         <input
@@ -420,7 +418,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
                         />
                       </div>
                       <div>
-                        <label className="text-xs font-bold text-white/80 block mb-1">
+                        <label className="text-xs font-bold text-[var(--text-secondary)] block mb-1">
                           CVV / CVC
                         </label>
                         <input
@@ -438,26 +436,26 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
                 )}
 
                 {(method === 'apple_pay' || method === 'google_pay') && (
-                  <div className="p-6 rounded-2xl bg-black/30 border border-white/10 text-center space-y-2">
+                  <div className="p-6 rounded-2xl bg-[var(--pill-bg)] border border-[var(--glass-border)] text-center space-y-2">
                     <Smartphone className="w-10 h-10 text-[#FF6B00] mx-auto animate-pulse" />
                     <h4 className="font-bold text-white text-sm">
                       {method === 'apple_pay' ? 'Оплата через Apple Pay' : 'Оплата через Google Pay'}
                     </h4>
-                    <p className="text-xs text-white/60">
+                    <p className="text-xs text-[var(--text-secondary)]">
                       Після натискання кнопки чек буде автоматично сформовано та надіслано на вашу пошту.
                     </p>
                   </div>
                 )}
 
                 {/* Total */}
-                <div className="pt-3 border-t border-white/10 flex items-center justify-between">
+                <div className="pt-3 border-t border-[var(--divider-color)] flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] text-white/60 block">Разом до сплати:</span>
+                    <span className="text-[11px] text-[var(--text-secondary)] block">Разом до сплати:</span>
                     <span className="text-2xl font-black text-[#FF6B00] tabular-numbers">
                       {formatPrice(subtotal, currency)}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[11px] text-white/50">
+                  <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
                     <Lock className="w-3.5 h-3.5 text-[#FF6B00]" />
                     <span>SSL 256-bit</span>
                   </div>
