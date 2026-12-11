@@ -11,6 +11,7 @@ import { CatalogView } from './components/CatalogView';
 import { CartView } from './components/CartView';
 import { SearchView } from './components/SearchView';
 import { MobileBottomNav } from './components/MobileBottomNav';
+import { InstallAppButton } from './components/InstallAppButton';
 import { AuthModal } from './components/auth/AuthModal';
 import { CheckoutModal } from './components/checkout/CheckoutModal';
 import { AdminDashboard } from './components/admin/AdminDashboard';
@@ -501,9 +502,7 @@ export function App() {
               </button>
             </div>
 
-            <span className="text-[var(--text-muted)] font-medium">
-              Офіційні колекційні вінілові фігурки
-            </span>
+            <InstallAppButton variant="button" />
           </div>
         </div>
       </footer>

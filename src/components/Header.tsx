@@ -3,6 +3,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { RegionCurrencySelector } from './pricing/RegionCurrencySelector';
 import { ThemeToggle } from './ThemeToggle';
+import { InstallAppButton } from './InstallAppButton';
 import { Shield, LogOut, Search, ShoppingBag, User } from 'lucide-react';
 import { getAssetUrl } from '../config/media';
 
@@ -126,6 +127,8 @@ export const Header: React.FC<HeaderProps> = ({
               </span>
             </label>
           </form>
+
+          <InstallAppButton variant="icon" />
 
           <ThemeToggle />
 
