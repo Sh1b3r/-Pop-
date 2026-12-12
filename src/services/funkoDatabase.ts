@@ -250,7 +250,7 @@ function matchesFacet(record: FunkoDbRecord, facet: SearchFacet): boolean {
     case 'television':
       return s.includes('television') || t.includes('stranger things');
     case 'games':
-      return s.includes('games') || t.includes('freddy');
+      return s.includes('pop! games') || t.includes('freddy');
     case 'heroes':
       return s.includes('heroes') || t.includes('batman') || t.includes('joker') || t.includes('superman');
     case 'exclusives':
@@ -294,7 +294,7 @@ export async function loadFunkoDatabase(): Promise<FunkoDbRecord[]> {
         const image = imgRel
           ? imgRel.startsWith('http')
             ? imgRel
-            : `${imgBase}${imgRel}`
+            : `/api/img?p=${encodeURIComponent(imgRel)}`
           : '/pop-logo.webp';
         const titleLower = title.toLowerCase();
         const seriesLower = sNames.join(' ').toLowerCase();
