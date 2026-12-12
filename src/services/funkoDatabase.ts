@@ -271,7 +271,7 @@ export async function loadFunkoDatabase(): Promise<FunkoDbRecord[]> {
   if (cachedDb) return cachedDb;
   if (loadPromise) return loadPromise;
 
-  loadPromise = fetch('/data/funko-db.json')
+  loadPromise = fetch('/data/funko-db.json?v=4')
     .then((res) => {
       if (!res.ok) throw new Error('Failed to load Funko database');
       return res.json();
