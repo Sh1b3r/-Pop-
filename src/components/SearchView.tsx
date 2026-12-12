@@ -16,9 +16,7 @@ import {
   Flame,
   Layers,
   Sparkles,
-  Loader2,
-  SlidersHorizontal,
-  Database
+  SlidersHorizontal
 } from 'lucide-react';
 
 interface SearchViewProps {
@@ -65,7 +63,6 @@ export const SearchView: React.FC<SearchViewProps> = ({
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [db, setDb] = useState<FunkoDbRecord[]>([]);
-  const [isLoadingDb, setIsLoadingDb] = useState(true);
   const [facet, setFacet] = useState<SearchFacet>('all');
   const [sort, setSort] = useState<SearchSort>('relevance');
   const [onlyExclusive, setOnlyExclusive] = useState(false);
@@ -87,12 +84,9 @@ export const SearchView: React.FC<SearchViewProps> = ({
       .then((records) => {
         if (mounted) {
           setDb(records);
-          setIsLoadingDb(false);
         }
       })
-      .catch(() => {
-        if (mounted) setIsLoadingDb(false);
-      });
+      .catch(() => {});
     return () => {
       mounted = false;
     };
@@ -151,8 +145,6 @@ export const SearchView: React.FC<SearchViewProps> = ({
     });
   }, [db, products, searchQuery, facet, sort, onlyExclusive, visibleLimit, hasActiveFilter]);
 
-  const totalCatalogCount = products.length + db.length;
-
   return (
     <main className="main-content">
       {/* Top Search Bar Row */}
@@ -180,7 +172,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Пошук серед 23 950 фігурок: Людина-павук, Batman, Naruto, #1422..."
+            placeholder="Пошук фігурок..."
             className="glass-input w-full h-11 text-sm"
             style={{ paddingLeft: '2.5rem', paddingRight: '2.5rem' }}
             aria-label="Пошук фігурок"
@@ -201,25 +193,9 @@ export const SearchView: React.FC<SearchViewProps> = ({
         </div>
       </form>
 
-      {/* Database Status + Facets + Sort Controls */}
+      {/* Facets + Sort Controls */}
       <div className="glass-panel p-3.5 sm:p-4 mb-6 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-            {isLoadingDb ? (
-              <>
-                <Loader2 className="w-3.5 h-3.5 text-[#FF6B00] animate-spin" />
-                <span>Завантаження повної бази Funko POP!...</span>
-              </>
-            ) : (
-              <>
-                <Database className="w-3.5 h-3.5 text-[#FF6B00]" />
-                <span>
-                  База підключена: <strong className="text-[var(--text-primary)] tabular-numbers">{totalCatalogCount.toLocaleString('uk-UA')}</strong> фігурок
-                </span>
-              </>
-            )}
-          </div>
-
           <div className="flex items-center gap-2 flex-wrap">
             <button
               type="button"
@@ -380,7 +356,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
           <section className="glass-panel p-4 sm:p-5">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)] mb-3.5">
               <Flame className="w-3.5 h-3.5 text-[#FF6B00]" />
-              <span>Популярне у світовій базі Funko POP!</span>
+              <span>Популярні запити</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {TRENDING_QUERIES.map((term, idx) => (

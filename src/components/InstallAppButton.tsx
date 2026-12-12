@@ -25,6 +25,13 @@ export const InstallAppButton: React.FC<InstallAppButtonProps> = ({ variant = 'b
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(cachedPrompt);
   const [isInstalled, setIsInstalled] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [bannerDismissed, setBannerDismissed] = useState(() => {
+    try {
+      return sessionStorage.getItem('pop_pwa_banner_dismissed') === '1';
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     const checkStandalone = () => {
@@ -110,6 +117,41 @@ export const InstallAppButton: React.FC<InstallAppButtonProps> = ({ variant = 'b
             </>
           )}
         </button>
+      )}
+
+      {variant === 'icon' && deferredPrompt && !isInstalled && !bannerDismissed && (
+        <div
+          className="fixed bottom-20 sm:bottom-6 left-4 z-50 glass-panel px-4 py-3 flex items-center gap-3 max-w-xs"
+          style={{ color: 'var(--text-primary)' }}
+          role="region"
+          aria-label="Встановлення додатку"
+        >
+          <img src="/pop-logo.png" alt="POP! Shop" className="w-8 h-8 object-contain shrink-0" />
+          <div className="min-w-0 flex-1">
+            <div className="text-xs font-extrabold leading-tight">Встановити POP! Shop</div>
+            <div className="text-[11px] text-[var(--text-secondary)]">Швидкий доступ як додаток</div>
+          </div>
+          <button
+            type="button"
+            onClick={handleInstallClick}
+            className="btn-accent text-[11px] py-1.5 px-3 shrink-0"
+          >
+            Встановити
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setBannerDismissed(true);
+              try {
+                sessionStorage.setItem('pop_pwa_banner_dismissed', '1');
+              } catch {}
+            }}
+            className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+            aria-label="Закрити"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
       )}
 
       {isDialogOpen && (
