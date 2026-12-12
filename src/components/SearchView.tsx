@@ -1,7 +1,25 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Product } from '../types';
 import { ProductCard } from './ProductCard';
-import { Search, ArrowLeft, X, Clock, Flame, Layers } from 'lucide-react';
+import {
+  loadFunkoDatabase,
+  searchAllFunkos,
+  FunkoDbRecord,
+  SearchFacet,
+  SearchSort
+} from '../services/funkoDatabase';
+import {
+  Search,
+  ArrowLeft,
+  X,
+  Clock,
+  Flame,
+  Layers,
+  Sparkles,
+  Loader2,
+  SlidersHorizontal,
+  Database
+} from 'lucide-react';
 
 interface SearchViewProps {
   products: Product[];
@@ -12,16 +30,47 @@ interface SearchViewProps {
 }
 
 const RECENT_KEY = 'pop_recent_searches';
-const TRENDING_QUERIES = ['Spider-man', 'Ironman', 'Stitch', 'Black Panther', 'Carnage', 'Blacklight'];
+
+const TRENDING_QUERIES = [
+  'Spider-man',
+  'Batman',
+  'Naruto',
+  'Darth Vader',
+  'Harry Potter',
+  'Stitch',
+  'Stranger Things',
+  'Freddy',
+  'Deadpool'
+];
+
+const FACETS: { id: SearchFacet; label: string }[] = [
+  { id: 'all', label: 'Усі' },
+  { id: 'in_stock', label: 'Вітрина' },
+  { id: 'marvel', label: 'Marvel' },
+  { id: 'disney', label: 'Disney' },
+  { id: 'star_wars', label: 'Star Wars' },
+  { id: 'animation', label: 'Аніме' },
+  { id: 'movies', label: 'Фільми' },
+  { id: 'television', label: 'Серіали' },
+  { id: 'games', label: 'Ігри' },
+  { id: 'heroes', label: 'DC Heroes' },
+  { id: 'exclusives', label: 'Ексклюзиви' }
+];
 
 export const SearchView: React.FC<SearchViewProps> = ({
   products,
   searchQuery,
   setSearchQuery,
-  onBack,
-  onSelectCategory
+  onBack
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
+  const [db, setDb] = useState<FunkoDbRecord[]>([]);
+  const [isLoadingDb, setIsLoadingDb] = useState(true);
+  const [facet, setFacet] = useState<SearchFacet>('all');
+  const [sort, setSort] = useState<SearchSort>('relevance');
+  const [onlyExclusive, setOnlyExclusive] = useState(false);
+  const [visibleLimit, setVisibleLimit] = useState(36);
+
   const [recent, setRecent] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(RECENT_KEY);
@@ -33,7 +82,25 @@ export const SearchView: React.FC<SearchViewProps> = ({
 
   useEffect(() => {
     inputRef.current?.focus();
+    let mounted = true;
+    loadFunkoDatabase()
+      .then((records) => {
+        if (mounted) {
+          setDb(records);
+          setIsLoadingDb(false);
+        }
+      })
+      .catch(() => {
+        if (mounted) setIsLoadingDb(false);
+      });
+    return () => {
+      mounted = false;
+    };
   }, []);
+
+  useEffect(() => {
+    setVisibleLimit(36);
+  }, [searchQuery, facet, sort, onlyExclusive]);
 
   const saveRecent = (term: string) => {
     const clean = term.trim();
@@ -63,23 +130,34 @@ export const SearchView: React.FC<SearchViewProps> = ({
     saveRecent(term);
   };
 
-  const q = searchQuery.trim().toLowerCase();
-  const filteredProducts = q
-    ? products.filter(
-        (p) =>
-          p.title.toLowerCase().includes(q) ||
-          p.subtitle.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q) ||
-          p.popNumber.includes(q) ||
-          p.franchise.toLowerCase().includes(q)
-      )
-    : [];
+  const hasActiveFilter = Boolean(searchQuery.trim()) || facet !== 'all' || onlyExclusive;
+
+  const result = useMemo(() => {
+    if (!hasActiveFilter) {
+      return {
+        items: [],
+        totalMatched: products.length + db.length,
+        expandedQuery: null,
+        elapsedMs: 0
+      };
+    }
+    return searchAllFunkos(db, {
+      query: searchQuery,
+      facet,
+      sort,
+      onlyExclusive,
+      limit: visibleLimit,
+      storeProducts: products
+    });
+  }, [db, products, searchQuery, facet, sort, onlyExclusive, visibleLimit, hasActiveFilter]);
+
+  const totalCatalogCount = products.length + db.length;
 
   return (
     <main className="main-content">
       {/* Top Search Bar Row */}
       <form
-        className="flex items-center gap-2.5 mb-6"
+        className="flex items-center gap-2.5 mb-4"
         onSubmit={(e) => {
           e.preventDefault();
           saveRecent(searchQuery);
@@ -102,7 +180,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Пошук фігурок, персонажів, номерів POP!..."
+            placeholder="Пошук серед 23 950 фігурок: Людина-павук, Batman, Naruto, #1422..."
             className="glass-input w-full h-11 text-sm"
             style={{ paddingLeft: '2.5rem', paddingRight: '2.5rem' }}
             aria-label="Пошук фігурок"
@@ -123,37 +201,135 @@ export const SearchView: React.FC<SearchViewProps> = ({
         </div>
       </form>
 
-      {/* Active Results or Discovery Panel */}
-      {q ? (
-        <section>
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-bold text-[var(--text-secondary)]">
-              Результати для «{searchQuery}»
-            </h2>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#FF6B00]/15 text-[#FF6B00] border border-[#FF6B00]/35 font-bold">
-              {filteredProducts.length}
-            </span>
+      {/* Database Status + Facets + Sort Controls */}
+      <div className="glass-panel p-3.5 sm:p-4 mb-6 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-[var(--text-secondary)]">
+            {isLoadingDb ? (
+              <>
+                <Loader2 className="w-3.5 h-3.5 text-[#FF6B00] animate-spin" />
+                <span>Завантаження повної бази Funko POP!...</span>
+              </>
+            ) : (
+              <>
+                <Database className="w-3.5 h-3.5 text-[#FF6B00]" />
+                <span>
+                  База підключена: <strong className="text-[var(--text-primary)] tabular-numbers">{totalCatalogCount.toLocaleString('uk-UA')}</strong> фігурок
+                </span>
+              </>
+            )}
           </div>
 
-          {filteredProducts.length > 0 ? (
-            <div className="product-grid">
-              {filteredProducts.map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setOnlyExclusive((v) => !v)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all inline-flex items-center gap-1.5 cursor-pointer ${
+                onlyExclusive
+                  ? 'bg-[#FF6B00] text-white border-transparent'
+                  : 'bg-[var(--pill-bg)] text-[var(--text-secondary)] border-[var(--glass-border)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Chase / Exclusive</span>
+            </button>
+
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[var(--pill-bg)] border border-[var(--glass-border)]">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#FF6B00]" />
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value as SearchSort)}
+                aria-label="Сортування"
+                className="bg-transparent text-xs font-bold text-[var(--text-primary)] outline-none cursor-pointer"
+              >
+                <option value="relevance" className="text-black">За релевантністю</option>
+                <option value="price_asc" className="text-black">Спочатку дешевші</option>
+                <option value="price_desc" className="text-black">Спочатку дорожчі</option>
+                <option value="title_asc" className="text-black">За назвою (А–Я)</option>
+              </select>
             </div>
+          </div>
+        </div>
+
+        {/* Series Facet Pills */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-0.5" style={{ scrollbarWidth: 'none' }}>
+          {FACETS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              onClick={() => setFacet(f.id)}
+              className={`filter-btn shrink-0 ${facet === f.id ? 'active' : ''}`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Results OR Discovery Mode */}
+      {hasActiveFilter ? (
+        <section>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-sm font-bold text-[var(--text-secondary)]">
+                {searchQuery.trim()
+                  ? `Результати для «${searchQuery.trim()}»`
+                  : `Колекція: ${FACETS.find((x) => x.id === facet)?.label}`}
+              </h2>
+              {result.expandedQuery && result.expandedQuery !== searchQuery.trim().toLowerCase() && (
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-[var(--pill-bg)] border border-[var(--glass-border)] text-[var(--text-muted)]">
+                  + автопереклад: <strong className="text-[#FF6B00]">{result.expandedQuery}</strong>
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] text-[var(--text-muted)] tabular-numbers">
+                {result.elapsedMs} мс
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#FF6B00]/15 text-[#FF6B00] border border-[#FF6B00]/35 font-bold tabular-numbers">
+                {result.totalMatched.toLocaleString('uk-UA')} знайдено
+              </span>
+            </div>
+          </div>
+
+          {result.items.length > 0 ? (
+            <>
+              <div className="product-grid">
+                {result.items.map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
+              </div>
+
+              {result.items.length < result.totalMatched && (
+                <div className="text-center mt-6">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleLimit((prev) => prev + 36)}
+                    className="btn-secondary px-6 py-2.5 text-xs"
+                  >
+                    Показати ще (показано {result.items.length} із {result.totalMatched.toLocaleString('uk-UA')})
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             <div className="glass-panel p-10 text-center max-w-md mx-auto my-8">
               <Layers className="w-11 h-11 text-[#FF6B00] mx-auto mb-3 opacity-75" />
               <h3 className="text-base font-bold mb-1">Нічого не знайдено</h3>
               <p className="text-xs text-[var(--text-secondary)] mb-4">
-                Спробуйте іншу назву персонажа або номер фігурки Funko POP!
+                Спробуйте іншу назву персонажа (українською, російською або англійською) чи скиньте фільтр.
               </p>
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
+                onClick={() => {
+                  setSearchQuery('');
+                  setFacet('all');
+                  setOnlyExclusive(false);
+                }}
                 className="btn-accent text-xs py-2 px-5"
               >
-                Скинути запит
+                Скинути фільтри
               </button>
             </div>
           )}
@@ -204,7 +380,7 @@ export const SearchView: React.FC<SearchViewProps> = ({
           <section className="glass-panel p-4 sm:p-5">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)] mb-3.5">
               <Flame className="w-3.5 h-3.5 text-[#FF6B00]" />
-              <span>Популярне зараз</span>
+              <span>Популярне у світовій базі Funko POP!</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {TRENDING_QUERIES.map((term, idx) => (
@@ -222,36 +398,6 @@ export const SearchView: React.FC<SearchViewProps> = ({
                   </span>
                 </button>
               ))}
-            </div>
-          </section>
-
-          {/* Quick Franchise Filters */}
-          <section className="glass-panel p-4 sm:p-5">
-            <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--text-muted)] mb-3">
-              Швидкі колекції
-            </div>
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <button
-                type="button"
-                onClick={() => onSelectCategory('all')}
-                className="filter-btn"
-              >
-                Усі фігурки ({products.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => onSelectCategory('marvel')}
-                className="filter-btn"
-              >
-                Marvel Universe
-              </button>
-              <button
-                type="button"
-                onClick={() => onSelectCategory('disney')}
-                className="filter-btn"
-              >
-                Disney & Stitch
-              </button>
             </div>
           </section>
         </div>

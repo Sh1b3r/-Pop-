@@ -119,7 +119,10 @@ export const Header: React.FC<HeaderProps> = ({
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
-                  if (currentView !== 'catalog') setCurrentView('catalog');
+                  if (currentView !== 'search') setCurrentView('search');
+                }}
+                onFocus={() => {
+                  if (searchQuery.trim() && currentView !== 'search') setCurrentView('search');
                 }}
               />
               <span className="icon" aria-hidden="true">
