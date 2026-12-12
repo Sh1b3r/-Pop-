@@ -92,13 +92,13 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       {user ? (
         <button
           type="button"
-          onClick={logout}
-          className="mobile-bottom-tab"
-          aria-label={`Вийти (${user.name})`}
-          title={`Вийти (${user.name})`}
+          onClick={() => navigate('profile')}
+          className={`mobile-bottom-tab ${currentView === 'profile' ? 'active' : ''}`}
+          aria-label="Профіль"
+          title="Профіль"
         >
-          <LogOut className="w-5 h-5" />
-          <span>Вийти</span>
+          <User className="w-5 h-5" />
+          <span>Профіль</span>
         </button>
       ) : (
         <button

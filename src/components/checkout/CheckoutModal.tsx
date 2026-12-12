@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useCart } from '../../context/CartContext';
 import { usePricing } from '../../context/PricingContext';
 import { useAuth } from '../../context/AuthContext';
+import { useWishlist } from '../../context/WishlistContext';
 import { TransactionStatus } from '../../types';
 import { sendOrderConfirmationEmail, SentEmailRecord } from '../../services/emailService';
 import confetti from 'canvas-confetti';
@@ -29,6 +30,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
   const { items, subtotal, clearCart } = useCart();
   const { formatPrice, currency, getProductPrice } = usePricing();
   const { user } = useAuth();
+  const { addOrder } = useWishlist();
 
   const [method, setMethod] = useState<'card' | 'apple_pay' | 'google_pay'>('card');
   const [status, setStatus] = useState<TransactionStatus>('idle');
@@ -166,6 +168,22 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
         });
 
         setSentEmailRecord(emailRecord);
+        addOrder({
+          orderId: orderResult.orderId || generatedOrderId,
+          createdAt: new Date().toISOString(),
+          totalFormatted: formattedTotal,
+          currency,
+          paymentMethod: method === 'card' ? 'Банківська картка' : method === 'apple_pay' ? 'Apple Pay' : 'Google Pay',
+          customerEmail: customerEmail.trim(),
+          customerName: customerName.trim(),
+          items: cartSnapshot.map(({ product, quantity }) => ({
+            id: product.id,
+            title: product.title,
+            image: product.image,
+            quantity,
+            unitPrice: getProductPrice(product).price
+          }))
+        });
         setStatus('success');
         clearCart();
 

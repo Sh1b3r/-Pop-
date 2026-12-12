@@ -18,6 +18,8 @@ import { CartView } from './components/CartView';
 import { SearchView } from './components/SearchView';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { InstallAppButton } from './components/InstallAppButton';
+import { ProfileView } from './components/ProfileView';
+import { ProductQuickViewModal } from './components/ProductQuickViewModal';
 import { AuthModal } from './components/auth/AuthModal';
 import { CheckoutModal } from './components/checkout/CheckoutModal';
 import { AdminDashboard } from './components/admin/AdminDashboard';
@@ -266,6 +268,12 @@ export function App() {
         {/* 2. View Controller */}
         {currentView === 'admin' ? (
           <AdminDashboard onBackToStore={() => setCurrentView('home')} />
+        ) : currentView === 'profile' ? (
+          <ProfileView
+            onGoToCatalog={() => openCatalogWithCategory('all')}
+            onGoToAdmin={() => setCurrentView('admin')}
+            onLoggedOut={() => setCurrentView('home')}
+          />
         ) : currentView === 'auth' ? (
           <AuthModal
             isOpen={true}
@@ -646,6 +654,9 @@ export function App() {
         }}
         isAuthOpen={currentView === 'auth'}
       />
+
+      {/* Quick View Modal */}
+      <ProductQuickViewModal />
 
       {/* Checkout Modal */}
       <CheckoutModal

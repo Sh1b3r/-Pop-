@@ -5,6 +5,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { PricingProvider } from './context/PricingContext';
 import { CartProvider } from './context/CartContext';
+import { WishlistProvider } from './context/WishlistContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import './index.css';
 import './styles/glassmorphism.css';
@@ -22,7 +23,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <AuthProvider>
           <PricingProvider>
             <CartProvider>
-              <App />
+              <WishlistProvider>
+                <App />
+              </WishlistProvider>
             </CartProvider>
           </PricingProvider>
         </AuthProvider>

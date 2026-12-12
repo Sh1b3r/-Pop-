@@ -1,10 +1,11 @@
 import React from 'react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { useWishlist } from '../context/WishlistContext';
 import { RegionCurrencySelector } from './pricing/RegionCurrencySelector';
 import { ThemeToggle } from './ThemeToggle';
 import { InstallAppButton } from './InstallAppButton';
-import { Shield, LogOut, Search, ShoppingBag, User } from 'lucide-react';
+import { Shield, LogOut, Search, ShoppingBag, User, Heart } from 'lucide-react';
 import { getAssetUrl } from '../config/media';
 
 interface HeaderProps {
@@ -24,6 +25,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const { totalCount } = useCart();
   const { user, logout } = useAuth();
+  const { wishlist } = useWishlist();
   const isStaff = user && (user.role === 'SuperAdmin' || user.role === 'Manager');
 
   const navItems = (
@@ -131,6 +133,24 @@ export const Header: React.FC<HeaderProps> = ({
             </label>
           </form>
 
+          <button
+            type="button"
+            onClick={() => {
+              setCurrentView('profile');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className={`glass-icon-btn relative ${currentView === 'profile' ? 'border-[#FF6B00] text-[#FF6B00]' : ''}`}
+            title="Обране та замовлення"
+            aria-label="Обране та замовлення"
+          >
+            <Heart className={`w-4 h-4 ${wishlist.length > 0 ? 'fill-[#FF6B00] text-[#FF6B00]' : ''}`} />
+            {wishlist.length > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#FF6B00] text-white text-[9.5px] font-black flex items-center justify-center leading-none tabular-numbers">
+                {wishlist.length}
+              </span>
+            )}
+          </button>
+
           <InstallAppButton variant="icon" />
 
           <ThemeToggle />
@@ -140,14 +160,22 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="header-auth-desktop">
             {user ? (
               <div className="flex items-center gap-2 pl-2 border-l border-[var(--divider-color)]">
-                <div className="text-right hidden sm:block">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentView('profile');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="text-right hidden sm:block hover:opacity-80 transition-opacity cursor-pointer bg-transparent border-0 p-0"
+                  title="Відкрити профіль"
+                >
                   <span className="text-xs font-bold block leading-tight text-[var(--text-primary)]">
                     {user.name}
                   </span>
                   <span className="text-[10px] text-[#FF6B00] font-mono uppercase font-bold">
                     {user.role}
                   </span>
-                </div>
+                </button>
                 <button
                   type="button"
                   onClick={logout}
