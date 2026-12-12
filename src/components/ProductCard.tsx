@@ -13,6 +13,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { addToCart } = useCart();
   const { getProductPrice, formatPrice, currency } = usePricing();
   const [isAdded, setIsAdded] = useState(false);
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (imgFailed) return null;
 
   const { price } = getProductPrice(product);
 
@@ -41,13 +44,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           className="product-image"
           draggable={false}
           loading="lazy"
-          onError={(e) => {
-            const img = e.currentTarget;
-            if (!img.dataset.fallback) {
-              img.dataset.fallback = '1';
-              img.src = '/pop-logo.webp';
-            }
-          }}
+          referrerPolicy="no-referrer"
+          onError={() => setImgFailed(true)}
         />
       </div>
 
