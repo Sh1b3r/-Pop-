@@ -126,7 +126,7 @@ export const InstallAppButton: React.FC<InstallAppButtonProps> = ({ variant = 'b
           role="region"
           aria-label="Встановлення додатку"
         >
-          <img src="/pop-logo.png" alt="POP! Shop" className="w-8 h-8 object-contain shrink-0" />
+          <img src="/pop-logo.webp" alt="POP! Shop" className="w-8 h-8 object-contain shrink-0" />
           <div className="min-w-0 flex-1">
             <div className="text-xs font-extrabold leading-tight">Встановити POP! Shop</div>
             <div className="text-[11px] text-[var(--text-secondary)]">Швидкий доступ як додаток</div>

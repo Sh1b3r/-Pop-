@@ -123,7 +123,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMo
         {/* Brand header */}
         <div className="text-center mb-6">
           <div className="w-14 h-14 mx-auto mb-3 flex items-center justify-center">
-            <img src="/pop-logo.png" alt="POP!" className="w-full h-full object-contain" />
+            <img src="/pop-logo.webp" alt="POP!" className="w-full h-full object-contain" />
           </div>
           <h2 className="text-2xl font-black tracking-tight text-white">
             {mode === 'signin' && 'Вхід до POP! Shop'}

@@ -15,7 +15,7 @@ export const ThemeProvider = ({ children }) => {
     const favicon = document.getElementById('favicon');
 
     if (favicon) {
-      favicon.href = '/pop-logo.png';
+      favicon.href = '/pop-logo.webp';
     }
 
     if (isDark) {

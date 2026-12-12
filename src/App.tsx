@@ -52,7 +52,7 @@ const HERO_SLIDES: HeroSlide[] = [
     subtitle: 'Оригінальні ліцензійні фігурки у колекційних боксах зі швидкою доставкою по Україні та ЄС.',
     ctaLabel: 'Перейти до каталогу',
     targetCategory: 'all',
-    image: '/christmas.png',
+    image: '/christmas.webp',
     imageAlt: 'Новорічний розпродаж Funko POP!'
   },
   {
@@ -62,7 +62,7 @@ const HERO_SLIDES: HeroSlide[] = [
     subtitle: 'Поповнюйте полицю культовими персонажами FNAF — перевірена якість кожного екземпляра.',
     ctaLabel: 'Дивитись колекцію',
     targetCategory: 'all',
-    image: '/freddy.png',
+    image: '/freddy.webp',
     imageAlt: "Five Nights at Freddy's Funko POP!"
   },
   {
@@ -72,7 +72,7 @@ const HERO_SLIDES: HeroSlide[] = [
     subtitle: 'Улюблені герої Гокінса у деталізованому вінілі — ідеальний подарунок для фанатів та колекціонерів.',
     ctaLabel: 'Обрати фігурку',
     targetCategory: 'all',
-    image: '/stranger things.png',
+    image: '/stranger things.webp',
     imageAlt: 'Stranger Things Funko POP!'
   }
 ];
@@ -391,7 +391,7 @@ export function App() {
                 <div className="franchise-and-title">
                   <div className="franchise" id="franchise1">
                     <img
-                      src={getAssetUrl('/Marvel_Logo.svg.png')}
+                      src={getAssetUrl('/Marvel_Logo.svg.webp')}
                       alt="Marvel"
                       draggable={false}
                     />
@@ -421,7 +421,7 @@ export function App() {
                 <div className="franchise-and-title">
                   <div className="franchise" id="franchise2">
                     <img
-                      src={getAssetUrl(isDark ? '/Disney_Stitch_logo (1).png' : '/Disney_Stitch_logo.png')}
+                      src={getAssetUrl(isDark ? '/Disney_Stitch_logo (1).webp' : '/Disney_Stitch_logo.webp')}
                       alt="Disney Stitch"
                       draggable={false}
                     />
@@ -581,7 +581,7 @@ export function App() {
           <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-[var(--text-secondary)] border-t border-[var(--divider-color)] pt-6 gap-4">
             <div className="flex items-center gap-3">
               <img
-                src={getAssetUrl('/pop-logo.png')}
+                src={getAssetUrl('/pop-logo.webp')}
                 alt="POP! Shop"
                 className="w-9 h-9 object-contain"
               />

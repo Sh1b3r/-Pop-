@@ -281,14 +281,21 @@ export async function loadFunkoDatabase(): Promise<FunkoDbRecord[]> {
       const records: FunkoDbRecord[] = new Array(items.length);
 
       for (let i = 0; i < items.length; i++) {
-        const [title, handle, imgRel, sIds, priceUSD] = items[i];
+        const [title, rawHandle, imgRel, sIds, priceUSD] = items[i];
+        const handle =
+          rawHandle ||
+          title
+            .toLowerCase()
+            .replace(/['\u2019]/g, '')
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
         const sNames = sIds.map((id) => series[id] || '').filter(Boolean);
         const primarySeries = sNames[0] || 'Pop! Vinyl';
         const image = imgRel
           ? imgRel.startsWith('http')
             ? imgRel
             : `${imgBase}${imgRel}`
-          : '/pop-logo.png';
+          : '/pop-logo.webp';
         const titleLower = title.toLowerCase();
         const seriesLower = sNames.join(' ').toLowerCase();
         const isChase = titleLower.includes('chase');

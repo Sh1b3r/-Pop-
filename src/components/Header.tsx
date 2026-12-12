@@ -87,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="logocontainer" id="logo">
             <img
               id="logoday"
-              src={getAssetUrl('/pop-logo.png')}
+              src={getAssetUrl('/pop-logo.webp')}
               alt="POP! Shop Logo"
             />
           </div>

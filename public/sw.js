@@ -1,11 +1,10 @@
-const CACHE_NAME = 'pop-shop-legacy-v1';
+const CACHE_NAME = 'pop-shop-legacy-v2';
 const ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/pop-logo.png',
-  '/icon-192.png',
-  '/icon-512.png'
+  '/pop-logo.webp',
+  '/icon-192.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -26,6 +25,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  // Never bloat local SW cache with thousands of external HobbyDB images
+  if (url.origin !== self.location.origin) return;
+
   event.respondWith(
     fetch(event.request).catch(() =>
       caches.match(event.request).then((cached) => {
