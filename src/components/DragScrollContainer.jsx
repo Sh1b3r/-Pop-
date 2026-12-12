@@ -34,10 +34,10 @@ export const DragScrollContainer = ({ children, className = '', id = '' }) => {
     const slider = sliderRef.current;
     if (!slider) return;
 
-    if (Math.abs(stateRef.current.velocity) < 0.25) return;
+    if (Math.abs(stateRef.current.velocity) < 0.2) return;
 
     slider.scrollLeft -= stateRef.current.velocity;
-    stateRef.current.velocity *= 0.94; // Smooth deceleration
+    stateRef.current.velocity *= 0.95; // Smooth classic deceleration
     stateRef.current.animationId = requestAnimationFrame(beginMomentum);
   };
 
@@ -89,13 +89,12 @@ export const DragScrollContainer = ({ children, className = '', id = '' }) => {
       slider.scrollLeft = stateRef.current.scrollLeft - walk;
 
       const currentTime = Date.now();
-      const timeElapsed = currentTime - stateRef.current.lastTime;
-      if (timeElapsed > 0) {
-        const distance = e.pageX - stateRef.current.lastX;
-        stateRef.current.velocity = distance / (timeElapsed / 16);
-        stateRef.current.lastX = e.pageX;
-        stateRef.current.lastTime = currentTime;
-      }
+      const timeElapsed = Math.max(currentTime - stateRef.current.lastTime, 8);
+      const distance = e.pageX - stateRef.current.lastX;
+      const instantVelocity = Math.max(-28, Math.min(28, (distance / timeElapsed) * 16));
+      stateRef.current.velocity = stateRef.current.velocity * 0.65 + instantVelocity * 0.35;
+      stateRef.current.lastX = e.pageX;
+      stateRef.current.lastTime = currentTime;
     }
   };
 
@@ -113,6 +112,8 @@ export const DragScrollContainer = ({ children, className = '', id = '' }) => {
         userSelect: 'none',
         WebkitUserSelect: 'none',
         overflowX: 'auto',
+        scrollSnapType: 'none',
+        scrollBehavior: 'auto',
         scrollbarWidth: 'none',
         msOverflowStyle: 'none'
       }}

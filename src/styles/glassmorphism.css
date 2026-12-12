@@ -789,7 +789,8 @@ input:checked + .slider .sun-moon .cloud-light {
   display: flex;
   gap: 20px;
   overflow-x: auto;
-  scroll-snap-type: x proximity;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
   scrollbar-width: none;
   cursor: grab;
   padding: 6px 2px 16px;
