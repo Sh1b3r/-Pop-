@@ -13,7 +13,7 @@ import { Layers, Sparkles, Loader2, Search, X } from 'lucide-react';
 interface CatalogViewProps {
   products: Product[];
   searchQuery?: string;
-  initialCategory?: 'all' | 'marvel' | 'disney';
+  initialCategory?: SearchFacet;
 }
 
 const FILTERS: { id: SearchFacet; label: string }[] = [

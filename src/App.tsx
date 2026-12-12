@@ -1,7 +1,13 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { usePricing } from './context/PricingContext';
 import { useCart } from './context/CartContext';
 import { useTheme } from './context/ThemeContext';
+import {
+  loadFunkoDatabase,
+  searchAllFunkos,
+  FunkoDbRecord,
+  SearchFacet
+} from './services/funkoDatabase';
 
 // Components
 import { Header } from './components/Header';
@@ -77,10 +83,24 @@ export function App() {
   const { isDark } = useTheme();
 
   const [currentView, setCurrentView] = useState('home'); // 'home' | 'search' | 'catalog' | 'cart' | 'auth' | 'admin'
-  const [catalogCategory, setCatalogCategory] = useState<'all' | 'marvel' | 'disney'>('all');
+  const [catalogCategory, setCatalogCategory] = useState<SearchFacet>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeSlide, setActiveSlide] = useState(0);
   const [isHeroPaused, setIsHeroPaused] = useState(false);
+  const [funkoDb, setFunkoDb] = useState<FunkoDbRecord[]>([]);
+  const [homeGridLimit, setHomeGridLimit] = useState(24);
+
+  useEffect(() => {
+    let mounted = true;
+    loadFunkoDatabase()
+      .then((records) => {
+        if (mounted) setFunkoDb(records);
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const heroTrackRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef({
@@ -97,7 +117,34 @@ export function App() {
   const marvelProducts = products.filter((p) => p.category === 'marvel');
   const stitchProducts = products.filter((p) => p.category === 'disney');
 
-  const openCatalogWithCategory = (category: 'all' | 'marvel' | 'disney') => {
+  const homeCollections = useMemo(() => {
+    if (funkoDb.length === 0) return [];
+    const specs: { id: string; title: string; badge: string; facet: SearchFacet }[] = [
+      { id: 'star-wars-track', title: 'Зоряні війни', badge: 'STAR WARS', facet: 'star_wars' },
+      { id: 'anime-track', title: 'Аніме та Манга', badge: 'ANIME', facet: 'animation' },
+      { id: 'movies-track', title: 'Культове кіно', badge: 'MOVIES', facet: 'movies' },
+      { id: 'tv-track', title: 'Популярні серіали', badge: 'TV SERIES', facet: 'television' },
+      { id: 'games-track', title: 'Відеоігри', badge: 'GAMES', facet: 'games' },
+      { id: 'heroes-track', title: 'Супергерої DC', badge: 'DC HEROES', facet: 'heroes' },
+      { id: 'exclusives-track', title: 'Ексклюзиви та Chase', badge: 'LIMITED', facet: 'exclusives' }
+    ];
+    return specs.map((spec) => {
+      const res = searchAllFunkos(funkoDb, {
+        query: '',
+        facet: spec.facet,
+        sort: 'relevance',
+        limit: 14
+      });
+      return { ...spec, items: res.items, total: res.totalMatched };
+    });
+  }, [funkoDb]);
+
+  const homeAllGrid = useMemo(() => {
+    if (funkoDb.length === 0) return [];
+    return funkoDb.slice(0, homeGridLimit).map((r) => r.product);
+  }, [funkoDb, homeGridLimit]);
+
+  const openCatalogWithCategory = (category: SearchFacet) => {
     setCatalogCategory(category);
     setCurrentView('catalog');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -397,6 +444,71 @@ export function App() {
                 ))}
               </DragScrollContainer>
             </section>
+
+            {/* Dynamic Franchise Tracks from Full Pop! Vinyl Collection */}
+            {homeCollections.map((col) => (
+              <section className="products-section" key={col.id} aria-label={col.title}>
+                <div className="section-header-bar">
+                  <div className="franchise-and-title">
+                    <span className="px-2.5 py-1 rounded-lg text-[11px] font-black tracking-wider bg-[#FF6B00]/15 text-[#FF6B00] border border-[#FF6B00]/30">
+                      {col.badge}
+                    </span>
+                    <h2>{col.title}</h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openCatalogWithCategory(col.facet)}
+                    className="section-meta-link"
+                  >
+                    <span>Дивитись усі</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                <DragScrollContainer className="products" id={col.id}>
+                  {col.items.map((prod) => (
+                    <ProductCard key={prod.id} product={prod} />
+                  ))}
+                </DragScrollContainer>
+              </section>
+            ))}
+
+            {/* Full Collection Grid directly on Home */}
+            {homeAllGrid.length > 0 && (
+              <section className="products-section" aria-label="Уся колекція Funko POP!">
+                <div className="section-header-bar">
+                  <div className="franchise-and-title">
+                    <h2>Уся колекція Funko POP!</h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => openCatalogWithCategory('all')}
+                    className="section-meta-link"
+                  >
+                    <span>Відкрити каталог</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                <div className="product-grid">
+                  {homeAllGrid.map((prod) => (
+                    <ProductCard key={prod.id} product={prod} />
+                  ))}
+                </div>
+
+                {homeAllGrid.length < funkoDb.length && (
+                  <div className="text-center mt-4">
+                    <button
+                      type="button"
+                      onClick={() => setHomeGridLimit((prev) => prev + 24)}
+                      className="btn-secondary px-6 py-2.5 text-xs"
+                    >
+                      Показати ще
+                    </button>
+                  </div>
+                )}
+              </section>
+            )}
           </main>
         )}
       </div>
